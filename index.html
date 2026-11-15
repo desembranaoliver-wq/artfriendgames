@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f2e8" />
+  <meta name="description" content="Let's Play — a cozy pixel-art, local two-player battle game." />
+  <title>Let's Play — Local Two-Player Duel</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/game.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" id="homeBrand" href="#home" aria-label="Let's Play home">
+        <img class="brand-mark-image" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/logo.png" alt="" />
+        <span>LET'S PLAY<span class="brand-period"></span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="tiny-label"><span class="status-dot"></span> REAL PLAYER MATCH</span>
+        <button class="icon-button" id="soundToggle" type="button" aria-pressed="false" title="Toggle sound effects" aria-label="Toggle sound effects">♫</button>
+      </div>
+    </header>
+
+    <main id="app">
+      <!-- HOME -->
+      <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> PLAYER ONE, PLAYER TWO</p>
+            <h1 id="homeTitle">Artist<br /><span>Battle</span></h1>
+            <p class="hero-description">jus a game i made for me n my frens for my portoflio >:3 </p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="startButton" type="button">START A DUEL <span aria-hidden="true">→</span></button>
+              <button class="button button-quiet" id="howButton" type="button">HOW TO PLAY</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Pixel-art heroes ready to battle">
+            <img class="group-hero-image" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/group%20no%20bg.png" alt="The six Let's Play heroes" />
+          </div>
+        </div>
+        <div class="home-bottom-grid">
+          <div class="feature-note"><span class="note-spark">♥</span><span><strong>FIRST TO 3 ROUND WINS</strong> BECOMES CHAMPION</span></div>
+          <div class="feature-note"><span class="note-spark">✳</span><span><strong>Made for two,</strong> played together on one screen</span></div>
+          <div class="feature-note"><span class="note-spark">♥</span><span><strong>you can cheat</strong> sabotage their turn</span></div>
+        </div>
+      </section>
+
+      <!-- SETUP -->
+      <section class="screen" id="setupScreen" aria-labelledby="setupTitle">
+        <div class="section-heading">
+          <button class="back-link" type="button" data-nav="home">← BACK</button>
+          <p class="eyebrow">ARTIST LOBBY</p>
+          <h2 id="setupTitle">Choose your artist<span class="heading-period"></span></h2>
+          <p>Give your ARTIST a name and pick a sprite.</p>
+        </div>
+        <form id="setupForm" class="setup-grid">
+          <article class="setup-card player-one-card">
+            <div class="setup-card-top"><span class="player-tag tag-one">PLAYER 01</span><span class="setup-number">01</span></div>
+            <div class="setup-avatar" id="setupAvatarOne"></div>
+            <label class="field-label" for="playerOneName">PLAYER NAME</label>
+            <input id="playerOneName" name="playerOneName" maxlength="16" value="Player 1" autocomplete="off" required />
+            <fieldset class="avatar-picker">
+              <legend>CHOOSE YOUR ARTIST</legend>
+              <div class="avatar-options" data-player="0"></div>
+            </fieldset>
+            <label class="field-label background-label" for="playerOneBackground">BACKGROUND COLOR</label>
+            <select class="background-select" id="playerOneBackground" data-background-player="0"><option value="#fffdf8">Cream</option><option value="#fae2e5">Blush</option><option value="#eae6fb">Lavender</option><option value="#e2f2e9">Mint</option><option value="#e3eef8">Sky</option><option value="#fbf0d2">Butter</option></select>
+          </article>
+          <div class="setup-vs">VS</div>
+          <article class="setup-card player-two-card">
+            <div class="setup-card-top"><span class="player-tag tag-two">PLAYER 02</span><span class="setup-number">02</span></div>
+            <div class="setup-avatar" id="setupAvatarTwo"></div>
+            <label class="field-label" for="playerTwoName">PLAYER NAME</label>
+            <input id="playerTwoName" name="playerTwoName" maxlength="16" value="Player 2" autocomplete="off" required />
+            <fieldset class="avatar-picker">
+              <legend>CHOOSE YOUR ARTIST</legend>
+              <div class="avatar-options" data-player="1"></div>
+            </fieldset>
+            <label class="field-label background-label" for="playerTwoBackground">BACKGROUND COLOR</label>
+            <select class="background-select" id="playerTwoBackground" data-background-player="1"><option value="#fffdf8">Cream</option><option value="#fae2e5">Blush</option><option value="#eae6fb">Lavender</option><option value="#e2f2e9">Mint</option><option value="#e3eef8">Sky</option><option value="#fbf0d2">Butter</option></select>
+          </article>
+          <div class="setup-footer">
+            <p><span class="pixel-heart">♥</span> Each player starts with 75 HP. First to 3 round wins takes the crown.</p>
+            <button class="button button-primary" type="submit">LET'S BATTLE <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <!-- BATTLE -->
+      <section class="screen battle-screen" id="battleScreen" aria-labelledby="battleTitle">
+        <div class="battle-top-grid">
+          <div class="battle-info">
+            <div class="turn-banner" id="turnBanner" aria-live="polite">
+              <span class="turn-pulse"></span><span id="turnText">Player 1's turn</span><span class="turn-hint">CHOOSE YOUR MOVE</span>
+            </div>
+            <div class="battle-header">
+              <div>
+                <p class="eyebrow">THE DUEL IS ON</p>
+                <h2 id="battleTitle">Round <span id="roundNumber">1</span><span class="heading-period">.</span></h2>
+              </div>
+              <div class="match-score" aria-label="Match score">
+                <div class="score-side"><span class="score-name" id="scoreNameOne">Player 1</span><strong id="scoreOne">0</strong></div>
+                <span class="score-divider">:</span>
+                <div class="score-side score-side-right"><span class="score-name" id="scoreNameTwo">Player 2</span><strong id="scoreTwo">0</strong></div>
+                <span class="score-caption">FIRST TO 3 WINS</span>
+              </div>
+              <button class="small-button" id="quitButton" type="button">QUIT MATCH</button>
+            </div>
+          </div>
+          <aside class="battle-log-panel" aria-labelledby="logTitle">
+            <div class="panel-heading log-heading"><div><p class="eyebrow">THE BATTLE SO FAR</p><h3 id="logTitle">Battle log</h3></div><span class="log-live"><span></span> LIVE</span></div>
+            <ol class="battle-log" id="battleLog" aria-live="polite"><li class="log-empty">The arena is waiting for its first move...</li></ol>
+          </aside>
+        </div>
+
+        <div class="duel-board">
+          <article class="fighter-card fighter-one" id="fighterOne">
+            <div class="fighter-card-top"><span class="fighter-label">PLAYER 01</span><span class="fighter-wins"><span id="fighterWinsOne">0</span> WINS</span></div>
+            <div class="fighter-sprite" id="fighterSpriteOne"></div>
+            <h3 id="fighterNameOne">Player 1</h3>
+            <div class="health-header"><span>❤️ HP</span><strong><span id="hpOne">75</span><small> / 75</small></strong></div>
+            <div class="health-track"><div class="health-fill health-fill-one" id="healthBarOne"></div></div>
+            <div class="status-row" id="statusOne"><span class="status-empty">NO STATUS EFFECTS</span></div>
+          </article>
+          <div class="versus-column" aria-hidden="true">
+            <div class="versus-orb">VS</div>
+            <div class="versus-line"></div>
+            <div class="round-stamp">ROUND<br /><strong id="roundStamp">01</strong></div>
+          </div>
+          <article class="fighter-card fighter-two" id="fighterTwo">
+            <div class="fighter-card-top"><span class="fighter-label">PLAYER 02</span><span class="fighter-wins"><span id="fighterWinsTwo">0</span> WINS</span></div>
+            <div class="fighter-sprite" id="fighterSpriteTwo"></div>
+            <h3 id="fighterNameTwo">Player 2</h3>
+            <div class="health-header"><span>❤️ HP</span><strong><span id="hpTwo">75</span><small> / 75</small></strong></div>
+            <div class="health-track"><div class="health-fill health-fill-two" id="healthBarTwo"></div></div>
+            <div class="status-row" id="statusTwo"><span class="status-empty">NO STATUS EFFECTS</span></div>
+          </article>
+        </div>
+
+        <div class="battle-actions-grid">
+          <section class="action-panel" data-player-action="0" aria-label="Player one actions">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR TURN, YOUR MOVE</p><h3>Choose an action</h3></div><span class="action-count">5 MOVES</span></div>
+            <div class="action-grid">
+              <button class="action-button action-attack" data-action="attack" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/attackicon.png" alt="" /><span class="action-name">ATTACK</span><small>Deal 35 damage</small></button>
+              <button class="action-button action-heal" data-action="heal" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/heal%20icon.png" alt="" /><span class="action-name">HEAL</span><small>Restore up to 35 HP</small></button>
+              <button class="action-button action-poison" data-action="poison" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/poison%20icon.png" alt="" /><span class="action-name">POISON</span><small>10 damage / turn · 3 turns</small></button>
+              <button class="action-button action-weakness" data-action="weakness" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/weakness.png" alt="" /><span class="action-name">WEAKNESS</span><small>Halves rival attacks · 3 turns</small></button>
+              <button class="action-button action-guard" data-action="guard" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/guardicon.png" alt="" /><span class="action-name">GUARD</span><small>Blocks 50% of next attack</small><span class="new-move">NEW MOVE</span></button>
+            </div>
+            <p class="action-footnote">Status duration decreases after the affected player's turn.</p>
+          </section>
+          <section class="action-panel" data-player-action="1" aria-label="Player two actions">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR TURN, YOUR MOVE</p><h3>Choose an action</h3></div><span class="action-count">5 MOVES</span></div>
+            <div class="action-grid">
+              <button class="action-button action-attack" data-action="attack" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/attackicon.png" alt="" /><span class="action-name">ATTACK</span><small>Deal 35 damage</small></button>
+              <button class="action-button action-heal" data-action="heal" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/heal%20icon.png" alt="" /><span class="action-name">HEAL</span><small>Restore up to 35 HP</small></button>
+              <button class="action-button action-poison" data-action="poison" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/poison%20icon.png" alt="" /><span class="action-name">POISON</span><small>10 damage / turn · 3 turns</small></button>
+              <button class="action-button action-weakness" data-action="weakness" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/weakness.png" alt="" /><span class="action-name">WEAKNESS</span><small>Halves rival attacks · 3 turns</small></button>
+              <button class="action-button action-guard" data-action="guard" type="button"><img class="action-icon" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/guardicon.png" alt="" /><span class="action-name">GUARD</span><small>Blocks 50% of next attack</small><span class="new-move">NEW MOVE</span></button>
+            </div>
+            <p class="action-footnote">Status duration decreases after the affected player's turn.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- HOW TO PLAY -->
+      <section class="screen how-screen" id="howScreen" aria-labelledby="howTitle">
+        <div class="how-layout">
+          <div class="how-copy">
+            <div class="section-heading how-heading">
+              <button class="back-link" type="button" data-nav="home">← BACK</button>
+              <p class="eyebrow">A LITTLE STRATEGY GOES A LONG WAY</p>
+              <h2 id="howTitle">How to play<span class="heading-period">.</span></h2>
+              <p>Take turns, pick your move, and bring your rival's HP down to zero.</p>
+            </div>
+            <div class="rules-card rules-moves-card">
+              <h3>YOUR FIVE MOVES</h3>
+              <div class="rule-row"><span class="rule-icon rule-red"><img src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/attackicon.png" alt="" /></span><span><strong>Attack</strong><small>Deal 35 damage. Weakness cuts this to 17.</small></span></div>
+              <div class="rule-row"><span class="rule-icon rule-green"><img src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/heal%20icon.png" alt="" /></span><span><strong>Heal</strong><small>Restore 35 HP, up to the 75 HP maximum.</small></span></div>
+              <div class="rule-row"><span class="rule-icon rule-purple"><img src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/poison%20icon.png" alt="" /></span><span><strong>Poison</strong><small>Deal 10 poison damage at the start of the rival's next 3 turns. Poison damage bypasses Guard.</small></span></div>
+              <div class="rule-row"><span class="rule-icon rule-blue"><img src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/weakness.png" alt="" /></span><span><strong>Weakness</strong><small>Make the rival's attacks deal 50% less damage for their next 3 turns.</small></span></div>
+              <div class="rule-row"><span class="rule-icon rule-gold"><img src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/guardicon.png" alt="" /></span><span><strong>Guard <em>NEW</em></strong><small>Brace for impact and block 50% of the next incoming attack. Guard is consumed by an attack, not by poison damage.</small></span></div>
+            </div>
+          </div>
+          <div class="how-art-stage" aria-label="The Let's Play heroes">
+            <div class="how-sun-disc"></div>
+            <div class="floating-star how-star-one">✦</div><div class="floating-star how-star-two">✧</div><div class="floating-star how-star-three">✦</div>
+            <div class="how-platform"></div>
+            <img class="group-hero-image" src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/group%20no%20bg.png" alt="The six Let's Play heroes" />
+            <div class="rules-card rules-card-small win-condition-card">
+              <h3>THE WIN CONDITION</h3>
+              <div class="trophy-art"><img src="https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/crown%20icon.png" alt="Crown" /></div>
+              <p>Win a round by bringing your opponent to 0 HP. The first player to win <strong>3 rounds</strong> becomes the match champion.</p>
+            </div>
+            <div class="rules-tip"><span>✦ STRATEGY TIP</span><p>Poison and Weakness have separate timers. Reapplying an effect refreshes its timer instead of stacking it. The starting player is randomized each round.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>LET'S PLAY <span class="brand-period">✦</span></span><span>A TINY BATTLE FOR TWO</span><span>NO CLOUT, JUST BRAGGING RIGHTS :p </span></footer>
+  </div>
+
+  <!-- RESULT / CONFIRM MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="result-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close dialog">×</button>
+      <div class="modal-sparkles" aria-hidden="true">✦　✧　✦</div>
+      <div class="modal-sprite" id="modalSprite"></div>
+      <p class="eyebrow" id="modalEyebrow">ROUND COMPLETE</p>
+      <h2 id="modalTitle">A winner emerges!</h2>
+      <p class="modal-description" id="modalDescription"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
