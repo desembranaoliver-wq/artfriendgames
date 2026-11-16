@@ -10,7 +10,7 @@
 
   const SPRITES = {
     oni: { label: 'Oni', image: 'https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/mamioni.png' },
-    salmorina: { label: 'S Almorina', image: 'https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/salmorina1.png' },
+    salmorina: { label: 'Salmorina', image: 'https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/salmorina1.png' },
     kyuun: { label: 'Kyuun', image: 'https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/kyuun.png' },
     yuki: { label: 'Yuki', image: 'https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/falis.png' },
     gan: { label: 'Gan', image: 'https://raw.githubusercontent.com/desembranaoliver-wq/friendartimage/refs/heads/main/gan.png' },
